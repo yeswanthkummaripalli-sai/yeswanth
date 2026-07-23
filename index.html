@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffd3e0,#ffc1cc);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:600px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+    z-index:10;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:15px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.05);}
+}
+
+p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    transition:.3s;
+    margin-right:10px;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#hidden{
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    animation:fadeIn 2s;
+}
+
+#qrSection{
+    display:none;
+    margin-top:25px;
+    animation:fadeIn 2s;
+}
+
+#qrCode{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    display:inline-block;
+    margin-bottom:15px;
+}
+
+#qrCode canvas{
+    display:block;
+}
+
+.qr-text{
+    font-size:14px;
+    color:rgba(255,255,255,0.9);
+    margin-top:10px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:#ff2e63;
+    animation:float linear infinite;
+    user-select:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) scale(.5);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px) scale(1.4);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>I'm Truly Sorry ❤️</h1>
+
+<p>
+I never wanted to hurt you, yet I know my actions did.
+If I could turn back time, I would choose better words,
+better decisions, and protect your smile instead of your tears.
+
+You are precious to me, and I miss the happiness we shared.
+I'm not asking you to forget everything...
+I'm only asking for a chance to prove that I can be better.
+
+No matter what you decide,
+thank you for being part of my life.
+You'll always have a special place in my heart. ❤️
+</p>
+
+<button onclick="showMessage()">Please Tap Here 💖</button>
+<button onclick="generateQR()">Share via QR 📱</button>
+
+<div id="hidden">
+🌹 Thank you for reading this.<br><br>
+I will wait with hope, because some people are simply worth waiting for. ❤️
+</div>
+
+<div id="qrSection">
+<div id="qrCode"></div>
+<div class="qr-text">Scan this QR code to share this message</div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+function showMessage(){
+    document.getElementById("hidden").style.display="block";
+}
+
+function generateQR(){
+    const qrSection = document.getElementById("qrSection");
+    const qrCode = document.getElementById("qrCode");
+    
+    // Clear previous QR code
+    qrCode.innerHTML = "";
+    
+    // Get current page URL
+    const pageURL = window.location.href;
+    
+    // Generate QR code
+    new QRCode(qrCode, {
+        text: pageURL,
+        width: 250,
+        height: 250,
+        colorDark: "#ff4d6d",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+    
+    qrSection.style.display = "block";
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+    heart.style.animationDuration=(4+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+}
+
+setInterval(createHeart,250);
+</script>
+
+</body>
+</html>
